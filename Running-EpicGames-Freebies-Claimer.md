@@ -41,7 +41,9 @@ This allows Epic Games Freebies Claimer to run in the background on startup.
 - Open your Start Menu and type _cmd_ , then right-click on _Command Prompt_ and **Run As Administrator**
 - Type the following (with quotes), replacing the directory path with your own above path and press Enter;
 
-`"C:\Users\Tim Sweeney\Downloads\NSSM\win32\nssm.exe" install EpicGamesFreebiesClaimer`
+```
+"C:\Users\Tim Sweeney\Downloads\NSSM\win32\nssm.exe" install EpicGamesFreebiesClaimer
+```
 
 - In the "Application" tab, click the _…_ button to the right of _Path:_
 - Navigate to your Epic Games Freebies Claimer folder and select _run.bat_ (see _Easier Launching via Batch File (Optional)_)
@@ -53,6 +55,8 @@ This allows Epic Games Freebies Claimer to run in the background on startup.
 - Open your Start Menu and type _cmd_ , then right-click on _Command Prompt_ and **Run As Administrator**
 - Type the following (with quotes), replacing the directory path with your own above path and press Enter;
 
-`"C:\Users\Tim Sweeney\Downloads\NSSM\win32\nssm.exe" remove EpicGamesFreebiesClaimer`
+```
+"C:\Users\Tim Sweeney\Downloads\NSSM\win32\nssm.exe" remove EpicGamesFreebiesClaimer
+```
 
 - Select "Yes" to remove the service
