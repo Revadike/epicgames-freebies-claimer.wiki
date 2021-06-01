@@ -20,19 +20,19 @@ If set to false, the script will only run once.
 
 - Open notepad and paste the following;
 
-**	@ECHO OFF**
+@ECHO OFF
 
-	**CD /D %~dp0**
+CD /D %~dp0
 
-	**:start**
+:start
 
-	**REM cls**
+REM cls
 
-	**call npm start**
+call npm start
 
-	**pause**
+pause
 
-	**GOTO start**
+GOTO start
 
 - Save as _run.bat_ and place inside of your extracted EpicGames Freebies Claimer folder
 - Open run.bat 
