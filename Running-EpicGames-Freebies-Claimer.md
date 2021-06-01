@@ -6,7 +6,7 @@
 - Type _npm start_ to start EpicGames Freebies Claimer
 
 
-## config.json (Optional)
+### config.json (Optional)
 - Can be edited with a text editor such as Notepad. As of V1.5.0, options include;
 >"delay": 1440,
 
@@ -20,19 +20,16 @@ If set to false, the script will only run once.
 
 - Open notepad and paste the following;
 
+```
 @ECHO OFF
-
 CD /D %~dp0
-
 :start
-
 REM cls
-
 call npm start
-
 pause
-
 GOTO start
+```
+
 
 - Save as _run.bat_ and place inside of your extracted EpicGames Freebies Claimer folder
 - Open run.bat 
