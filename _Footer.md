@@ -1,0 +1,1 @@
+[Next (Installing EpicGames Freebies Claimer)](https://github.com/Revadike/epicgames-freebies-claimer/wiki/Installing-EpicGames-Freebies-Claimer)
