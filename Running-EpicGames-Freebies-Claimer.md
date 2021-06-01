@@ -46,6 +46,8 @@ This allows Epic Games Freebies Claimer to run in the background on startup.
 - Open your Start Menu and type _cmd_ , then right-click on _Command Prompt_ and **Run As Administrator**
 - Type the following (with quotes), replacing the directory path with your own above path and press Enter;
 
+**NOTE: In the following example, _EpicGamesFreebiesClaimer_ will be the name of the service. If you change the name from _EpicGamesFreebiesClaimer_ to something else, do not include any spaces in the name.**
+
 ```
 "C:\Users\Tim Sweeney\Downloads\NSSM\win32\nssm.exe" install EpicGamesFreebiesClaimer
 ```
@@ -58,7 +60,7 @@ This allows Epic Games Freebies Claimer to run in the background on startup.
 - Download [NSSM](https://nssm.cc/download) and extract it to a folder (example: C:\Users\Tim Sweeney\Downloads\NSSM\)
 - Open this folder and navigate to the win32 folder inside of it
 - Open your Start Menu and type _cmd_ , then right-click on _Command Prompt_ and **Run As Administrator**
-- Type the following (with quotes), replacing the directory path with your own above path and press Enter;
+- Copy the following line (with quotes), replacing the directory path with your own above path and press Enter;
 
 ```
 "C:\Users\Tim Sweeney\Downloads\NSSM\win32\nssm.exe" remove EpicGamesFreebiesClaimer
