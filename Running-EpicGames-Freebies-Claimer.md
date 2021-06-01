@@ -6,6 +6,8 @@
 - Type _npm start_ to start EpicGames Freebies Claimer
 
 
+***
+
 ### config.json (Optional)
 - Can be edited with a text editor such as Notepad. As of V1.5.0, options include;
 >"delay": 1440,
@@ -16,11 +18,13 @@ This is the number (in minutes) which the script will check again for free games
 
 If set to false, the script will only run once.
 
+***
+
 ## Easier Launching via Batch File (Optional)
 
 - Open notepad and paste the following;
 
-```
+```winbatch
 @ECHO OFF
 CD /D %~dp0
 :start
@@ -29,10 +33,10 @@ call npm start
 pause
 GOTO start
 ```
-
-
 - Save as _run.bat_ and place inside of your extracted EpicGames Freebies Claimer folder
 - Open run.bat 
+
+***
 
 ## Running as background service using NSSM (optional)
 This allows Epic Games Freebies Claimer to run in the background on startup. 
