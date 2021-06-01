@@ -1,5 +1,3 @@
-# Windows
-
 ##  Setup Prerequisites
 
 ### DeviceAuthGenerator
