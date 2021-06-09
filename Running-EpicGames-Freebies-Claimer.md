@@ -56,9 +56,9 @@ In the following example, _EpicGamesFreebiesClaimer_ will be the name of the ser
 - In the "Application" tab, click the _…_ button to the right of _Path:_
 - Navigate to your Epic Games Freebies Claimer folder and select [_run.bat_](https://github.com/Revadike/epicgames-freebies-claimer/wiki/Running-EpicGames-Freebies-Claimer#easier-launching-via-batch-file-optional) 
 - Press _Install service_
+- **IMPORTANT**: Deleting your the Epic Games Freebies Claimer folder will not remove the service. Windows will still try to launch _run.bat_ from your chosen location on Windows startup, even if that folder is deleted, until you remove the service using NSSM.
 
 ## Removing background service using NSSM
-- **IMPORTANT**: Deleting your the Epic Games Freebies Claimer folder will not remove the service. Windows will still try to launch _run.bat_ from your chosen location on Windows startup, even if that folder is deleted, until you remove the service using NSSM.
 - Download [NSSM](https://nssm.cc/download) and extract it to a folder (example: C:\Users\Tim Sweeney\Downloads\NSSM\)
 - Open this folder and navigate to the win32 folder inside of it
 - Open your Start Menu and type _cmd_ , then right-click on _Command Prompt_ and **Run As Administrator**
