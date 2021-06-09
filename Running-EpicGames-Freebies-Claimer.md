@@ -55,7 +55,9 @@ In the following example, _EpicGamesFreebiesClaimer_ will be the name of the ser
 - **IMPORTANT**: Before proceeding, ensure your Epic Games Freebies Claimer folder is in the location you wish for it to run from all the time. Consider creating it's own folder (ex: "C:\Program Files (x86)\Epic Games Freebies Claimer\"). You may not want to keep it in your "Downloads" folder, as the service and script will no longer run if the Epic Games Freebies Claimer folder is renamed, deleted or moved.
 - In the "Application" tab, click the _…_ button to the right of _Path:_
 - Navigate to your Epic Games Freebies Claimer folder and select [_run.bat_](https://github.com/Revadike/epicgames-freebies-claimer/wiki/Running-EpicGames-Freebies-Claimer#easier-launching-via-batch-file-optional) 
-- Press _Install service_
+- Press _Install service_ (then press Yes if prompted from User Account Control)
+- Restart your PC
+- To check if the service was created properly or is currently running, launch "Services" from your Windows Start Menu and scroll down to what you named your service (ex: _EpicGamesFreebiesClaimer_)
 - **IMPORTANT**: Deleting your the Epic Games Freebies Claimer folder will not remove the service. Windows will still try to launch _run.bat_ from your chosen location on Windows startup, even if that folder is deleted, until you remove the service using NSSM.
 
 ## Removing background service using NSSM
