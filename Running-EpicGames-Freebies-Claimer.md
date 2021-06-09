@@ -39,7 +39,7 @@ GOTO start
 ***
 
 ## Running as background service using NSSM (optional)
-This allows Epic Games Freebies Claimer to run in the background on startup.
+This allows Epic Games Freebies Claimer to run in the background when Windows starts.
 
 - Download [NSSM](https://nssm.cc/download) and extract it to a folder (example: C:\Users\Tim Sweeney\Downloads\NSSM\)
 - Open this folder and navigate to the win32 folder inside of it
