@@ -4,7 +4,8 @@
 ![](https://i.imgur.com/XuzpIDX.jpg)
 
 - Inside the Powershell window, you should see the path to your EpicGames Freebies Claimer folder.
-- Type _npm update_ and press Enter. Wait for installation to be completed and once finished, the PowerShell window will display your EpicGames Freebies Claimer directory again; 
+- Type _npm update_ and press Enter. 
+- Wait for installation to be completed and once finished, the PowerShell window will display your EpicGames Freebies Claimer directory again; 
 
 ![npm update](https://i.imgur.com/tVrIGXQ.png)
 
