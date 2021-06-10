@@ -35,7 +35,7 @@ GOTO start
 ```
 - Save as _run.bat_ and place inside of your extracted EpicGames Freebies Claimer folder
 - Open _run.bat_ 
-
+- If the console says there is an update available, see the [Updating EpicGames Freebies Claimer page.](https://github.com/Revadike/epicgames-freebies-claimer/wiki/Updating-EpicGames-Freebies-Claimer)
 ***
 
 ## Running as background service using NSSM (optional)
