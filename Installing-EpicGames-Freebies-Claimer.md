@@ -1,4 +1,5 @@
 ## Installing EpicGames Freebies Claimer
+- Please ensure you have [installed all prerequisites](https://github.com/Revadike/epicgames-freebies-claimer/wiki/Installation-(Prerequisites)) _(DeviceAuthGenerator, Git, Node.js)_ before continuing.
 - [Download](https://github.com/Revadike/epicgames-freebies-claimer/archive/refs/heads/master.zip) the latest version of this repository
 - Unzip/extract the contents to a folder (ex: _C:\Users\Tim Sweeney\Downloads\epicgames-freebies-claimer-master_)
 - Move your [_device_auths.json_](https://github.com/Revadike/epicgames-freebies-claimer/wiki/Installation-(Prerequisites)#deviceauthgenerator) file we generated using DeviceAuthGenerator to your newly extracted EpicGames Freebies Claimer folder
