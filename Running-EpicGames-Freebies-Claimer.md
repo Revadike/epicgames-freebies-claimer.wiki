@@ -41,6 +41,8 @@ GOTO start
 ## Running as background service using NSSM (optional)
 This allows Epic Games Freebies Claimer to run in the background when Windows starts.
 
+- **IMPORTANT**: Since you will no longer see the console and the Claimer does not currently auto-update, it is recommended you _☆ Star this project_ to receive e-mail notifications on new releases, just in case Epic changes something that breaks functionality. The console's log is accessible by opening the _claimer.log_ file in your EpicGames Freebies Claimer folder.
+
 - Download [NSSM](https://nssm.cc/download) and extract it to a folder (example: C:\Users\Tim Sweeney\Downloads\NSSM\)
 - Open this folder and navigate to the win32 folder inside of it
 - Open your Start Menu and type _cmd_ , then right-click on _Command Prompt_ and **Run As Administrator**
