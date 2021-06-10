@@ -12,10 +12,9 @@ As of v1.5.0, a full uninstallation and reinstallation of the required libraries
 - Type `npm install epicgames-client@Revadike/node-epicgames-client#develop` and press Enter. 
 
 ### Updating EpicGames Freebies Claimer
-- In your EpicGames Freebies Claimer folder, remove all files except [device_auths.json](https://github.com/Revadike/epicgames-freebies-claimer/wiki/Installation-(Prerequisites)#deviceauthgenerator)
+- In your EpicGames Freebies Claimer folder, remove all files except [device_auths.json](https://github.com/Revadike/epicgames-freebies-claimer/wiki/Installation-(Prerequisites)#deviceauthgenerator) and [config.json](https://github.com/Revadike/epicgames-freebies-claimer/wiki/Running-EpicGames-Freebies-Claimer#configjson-optional)
 - Download the [latest release](https://github.com/Revadike/epicgames-freebies-claimer/releases/)
 - Extract latest release files to EpicGames Freebies Claimer folder containing device_auths.json
-- Edit [config.json](https://github.com/Revadike/epicgames-freebies-claimer/wiki/Running-EpicGames-Freebies-Claimer#configjson-optional) if desired
 
 # Checking current version
 - Open _package.json_ with Notepad and check "version:"
