@@ -1,3 +1,7 @@
+# Example
+
+![Download & Use EFC](https://user-images.githubusercontent.com/12843654/121718867-f6776d00-cb0c-11eb-97f1-bd9adceeaacc.png)
+
 # Prerequisites
 
 ## Export your EpicGames secrets
