@@ -72,10 +72,10 @@ Push the image with `name:tag` that you built earlier.
 
 ```shell
 # Pushing the latest version (1.5.0) to Github Package
- docker push ghcr.io/jackblk/epicgames-freebies-claimer:1.5.0
- docker push ghcr.io/jackblk/epicgames-freebies-claimer:latest
+docker push ghcr.io/jackblk/epicgames-freebies-claimer:1.5.0
+docker push ghcr.io/jackblk/epicgames-freebies-claimer:latest
 
 # Pushing the latest version (1.5.0) to Docker Hub
- docker push jackblk/epicgames-freebies-claimer:1.5.0
- docker push jackblk/epicgames-freebies-claimer:latest
+docker push jackblk/epicgames-freebies-claimer:1.5.0
+docker push jackblk/epicgames-freebies-claimer:latest
 ```
