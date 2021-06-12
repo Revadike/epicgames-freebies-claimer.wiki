@@ -12,8 +12,6 @@
 
 # Installation
 
-Using Docker, it is very easy install, use and update EpicGames-Freebies-Claimer (EFC).
-
 ## Install Docker
 
 Install [Docker Desktop](https://www.docker.com/products/docker-desktop) on your PC. Make sure Docker is running.
