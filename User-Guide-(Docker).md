@@ -8,7 +8,7 @@
 
 * Download [DeviceAuthGenerator](https://github.com/xMistt/DeviceAuthGenerator/releases) for EpicGames. Currently only Windows binary is supported. For Mac/Linux user, follow the guide in README.
 * Follow the [User Guide](https://github.com/xMistt/DeviceAuthGenerator)
-* After exporting, you should have a file `device_auths.json`. Copy this to any folder.
+* After exporting, you should have a file `device_auths.json`.
 
 # Install Docker
 
@@ -16,7 +16,7 @@ Install [Docker Desktop](https://www.docker.com/products/docker-desktop) on your
 
 # Run EFC via Docker
 
-Once again, make sure your CMD/Powershell is currently in the folder that has `device_auths.json`.
+Open CMD/Powershell/Terminal and make sure it is currently in the folder that has `device_auths.json`.
 
 For specific version, replace `latest` with the version tag that is supported in [EFC GithubPackage](https://github.com/users/jackblk/packages/container/package/epicgames-freebies-claimer)
 
