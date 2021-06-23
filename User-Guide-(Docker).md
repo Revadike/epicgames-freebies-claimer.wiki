@@ -27,11 +27,21 @@ Run this command:
 docker run --rm -it --volume "%cd%/device_auths.json:/app/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
 ```
 
+Using your local `history.json`:
+```cmd
+docker run --rm -it --volume "%cd%/device_auths.json:/app/device_auths.json" --volume "%cd%/history.json:/app/history.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
+```
+
 ## Mac/Linux
 
 Run this command:
 ```shell
 docker run --rm -it --volume "$(pwd)/device_auths.json:/app/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
+```
+
+Using your local `history.json`:
+```shell
+docker run --rm -it --volume "$(pwd)/device_auths.json:/app/device_auths.json" --volume "$(pwd)/history.json:/app/history.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
 ```
 
 --------------
