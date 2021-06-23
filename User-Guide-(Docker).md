@@ -42,7 +42,7 @@ This guide is for Mac/Linux, but it is nearly the same for Windows. Alter it a b
 
 ## Build & Tag image
 
-You can build an tag it with multiple `name:tag`. Below example is building & tagging for Github Package and Dockerhub, assuming we are building for the latest version `1.5.0`.
+You can build an tag it with multiple `name:tag`. Below example is building & tagging for Github Package and Dockerhub, assuming we are building for the latest version.
 
 ```shell
 docker build --rm \
