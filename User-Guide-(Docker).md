@@ -1,4 +1,11 @@
-# Example
+# Intro
+
+## Package links
+
+* [DockerHub](https://hub.docker.com/r/jackblk/epicgames-freebies-claimer)
+* [GithubPackage](https://github.com/jackblk/epicgames-freebies-claimer/pkgs/container/epicgames-freebies-claimer)
+
+## Example / Quickstart
 
 ![Download & Use EFC](https://user-images.githubusercontent.com/12843654/121718867-f6776d00-cb0c-11eb-97f1-bd9adceeaacc.png)
 
@@ -16,7 +23,7 @@ Install [Docker Desktop](https://www.docker.com/products/docker-desktop) on your
 
 # Run EFC via Docker
 
-Open CMD/Powershell/Terminal and make sure it is currently in the folder that has `device_auths.json`.
+Open CMD/Powerbash/Terminal and make sure it is currently in the folder that has `device_auths.json`.
 
 For specific version, replace `latest` with the version tag that is supported in [EFC GithubPackage](https://github.com/users/jackblk/packages/container/package/epicgames-freebies-claimer)
 
@@ -35,12 +42,12 @@ docker run --rm -it --volume "%cd%/device_auths.json:/app/device_auths.json" --v
 ## Mac/Linux
 
 Run this command:
-```shell
+```bash
 docker run --rm -it --volume "$(pwd)/device_auths.json:/app/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
 ```
 
 Using your local `history.json`:
-```shell
+```bash
 docker run --rm -it --volume "$(pwd)/device_auths.json:/app/device_auths.json" --volume "$(pwd)/history.json:/app/history.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
 ```
 
@@ -50,34 +57,52 @@ docker run --rm -it --volume "$(pwd)/device_auths.json:/app/device_auths.json" -
 
 This guide is for Mac/Linux, but it is nearly the same for Windows. Alter it a bit if you're using Windows 😄.
 
-## Build & Tag image
+## Build & Test locally
 
-You can build an tag it with multiple `name:tag`. Below example is building & tagging for Github Package and Dockerhub, assuming we are building for the latest version.
+> Note: This will only build for 1 platform on your system. To build for other architectures (ARM-based), read chapter "Pushing images".
 
-```shell
-docker build --rm \
+To build and test the image locally, use:
+
+```bash
+docker build --rm -t epicgames-freebies-claimer .
+```
+
+Test locally:
+
+```bash
+# Without `history.json`
+docker run --rm -it \
+    --volume "$(pwd)/device_auths.json:/app/device_auths.json" \
+    epicgames-freebies-claimer
+
+# With local `history.json`
+docker run --rm -it \
+    --volume "$(pwd)/device_auths.json:/app/device_auths.json" \
+    --volume "$(pwd)/history.json:/app/history.json" \
+    epicgames-freebies-claimer
+```
+
+## Authenticate to DockerHub/GithubPackage
+
+* [Github Package Guide](https://docs.github.com/en/packages/working-with-a-github-packages-registry/migrating-to-the-container-registry-from-the-docker-registry#authenticating-to-the-container-registry)
+* Docker Hub: `docker login`. More info here: [docker login](https://docs.docker.com/engine/reference/commandline/login/)
+
+## Push images
+
+> MAKE SURE YOUR LOCAL IMAGE WORKS before using below commands. It it build and push to the registries.
+
+Notes:
+
+* Available architectures are inherited from [Node Base Image supported architectures](https://hub.docker.com/_/node?tab=tags&page=1&ordering=last_updated).
+* Only `linux/amd64` image is tested.
+
+```bash
+docker buildx build --rm \
+    --platform linux/amd64,linux/arm64,linux/ppc64le,linux/s390x,linux/arm/v7,linux/arm/v6 \
+    --push \
     -t ghcr.io/jackblk/epicgames-freebies-claimer:latest \
     -t ghcr.io/jackblk/epicgames-freebies-claimer:1.5.3 \
     -t jackblk/epicgames-freebies-claimer:latest \
     -t jackblk/epicgames-freebies-claimer:1.5.3 \
     .
-```
-
-## Authenticate to Dockerhub/GithubPackage
-
-* [Github Package Guide](https://docs.github.com/en/packages/working-with-a-github-packages-registry/migrating-to-the-container-registry-from-the-docker-registry#authenticating-to-the-container-registry)
-* Docker Hub: `docker login`. More info here: [docker login](https://docs.docker.com/engine/reference/commandline/login/)
-
-## Push the image
-
-Push the image with `name:tag` that you built earlier.
-
-```shell
-# Pushing the latest version to Github Package
-docker push ghcr.io/jackblk/epicgames-freebies-claimer:1.5.3
-docker push ghcr.io/jackblk/epicgames-freebies-claimer:latest
-
-# Pushing the latest version to Docker Hub
-docker push jackblk/epicgames-freebies-claimer:1.5.3
-docker push jackblk/epicgames-freebies-claimer:latest
 ```
