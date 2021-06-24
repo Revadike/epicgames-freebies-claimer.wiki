@@ -57,9 +57,9 @@ You can build an tag it with multiple `name:tag`. Below example is building & ta
 ```shell
 docker build --rm \
     -t ghcr.io/jackblk/epicgames-freebies-claimer:latest \
-    -t ghcr.io/jackblk/epicgames-freebies-claimer:1.5.2 \
+    -t ghcr.io/jackblk/epicgames-freebies-claimer:1.5.3 \
     -t jackblk/epicgames-freebies-claimer:latest \
-    -t jackblk/epicgames-freebies-claimer:1.5.2 \
+    -t jackblk/epicgames-freebies-claimer:1.5.3 \
     .
 ```
 
@@ -74,10 +74,10 @@ Push the image with `name:tag` that you built earlier.
 
 ```shell
 # Pushing the latest version to Github Package
-docker push ghcr.io/jackblk/epicgames-freebies-claimer:1.5.2
+docker push ghcr.io/jackblk/epicgames-freebies-claimer:1.5.3
 docker push ghcr.io/jackblk/epicgames-freebies-claimer:latest
 
 # Pushing the latest version to Docker Hub
-docker push jackblk/epicgames-freebies-claimer:1.5.2
+docker push jackblk/epicgames-freebies-claimer:1.5.3
 docker push jackblk/epicgames-freebies-claimer:latest
 ```
