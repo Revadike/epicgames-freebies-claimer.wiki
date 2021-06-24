@@ -7,7 +7,7 @@
 
 ## Example / Quickstart
 
-![Download & Use EFC](https://user-images.githubusercontent.com/12843654/121718867-f6776d00-cb0c-11eb-97f1-bd9adceeaacc.png)
+![Use EFC via Docker image](https://user-images.githubusercontent.com/12843654/123289672-dbf4b900-d53a-11eb-91b9-53cd3be04fb3.png)
 
 # Prerequisites
 
