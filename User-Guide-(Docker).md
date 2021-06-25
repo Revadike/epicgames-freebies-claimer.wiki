@@ -27,7 +27,7 @@ Open CMD/Powerbash/Terminal and make sure it is currently in the folder that has
 
 For specific version, replace `latest` with the version tag that is supported in [EFC GithubPackage](https://github.com/users/jackblk/packages/container/package/epicgames-freebies-claimer)
 
-To save claim history, create `history.json` with content of `{}`. Then you can use "using local `history.json`" command.
+To save claim history, create `history.json` with content of `{}` or download [the file from master](https://raw.githubusercontent.com/Revadike/epicgames-freebies-claimer/master/history.json). Then you can use "using local `history.json`" command.
 
 ## Windows
 
