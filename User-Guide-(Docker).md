@@ -86,7 +86,7 @@ docker run --rm -it \
 
 ## Authenticate to DockerHub/GithubPackage
 
-* [Github Package Guide](https://docs.github.com/en/packages/working-with-a-github-packages-registry/migrating-to-the-container-registry-from-the-docker-registry#authenticating-to-the-container-registry)
+* [Github Package Guide](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry#authenticating-to-the-container-registry)
 * Docker Hub: `docker login`. More info here: [docker login](https://docs.docker.com/engine/reference/commandline/login/)
 
 ## Push images
