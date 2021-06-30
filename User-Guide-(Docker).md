@@ -21,6 +21,10 @@
 
 Install [Docker Desktop](https://www.docker.com/products/docker-desktop) on your PC. Make sure Docker is running.
 
+Install [Docker Engine](https://docs.docker.com/engine/install/) if you're using non-PC system.
+
+Docker version should be >= 20.10.7.
+
 # Run EFC via Docker
 
 Open CMD/Powerbash/Terminal and make sure it is currently in the folder that has `device_auths.json`.
