@@ -86,6 +86,9 @@ docker run --rm -it \
     --volume "$(pwd)/device_auths.json:/app/device_auths.json" \
     --volume "$(pwd)/history.json:/app/history.json" \
     epicgames-freebies-claimer
+
+# Debug via shell
+docker run --rm -it epicgames-freebies-claimer sh
 ```
 
 ## Authenticate to DockerHub/GithubPackage
