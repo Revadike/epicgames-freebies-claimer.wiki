@@ -18,6 +18,7 @@ This is the number (in minutes) which the script will check again for free games
 
 If set to false, the script will only run once.
 
+> Note: In V1.5.4, `config.json` has been moved to data folder.
 ***
 
 ## Easier Launching via Batch File (Optional)
