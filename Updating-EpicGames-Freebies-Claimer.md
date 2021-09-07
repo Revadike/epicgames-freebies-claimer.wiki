@@ -15,6 +15,7 @@ As of v1.5.0, a full uninstallation and reinstallation of the required libraries
 - In your EpicGames Freebies Claimer folder, remove all files except [device_auths.json](https://github.com/Revadike/epicgames-freebies-claimer/wiki/Installation-(Prerequisites)#deviceauthgenerator) and [config.json](https://github.com/Revadike/epicgames-freebies-claimer/wiki/Running-EpicGames-Freebies-Claimer#configjson-optional)
 - Download the [latest release](https://github.com/Revadike/epicgames-freebies-claimer/releases/)
 - Extract latest release files to EpicGames Freebies Claimer folder containing device_auths.json and config.json
+- If you are updating from V1.5.3 and below to V1.5.4 and above, you need to move your [device_auths.json](https://github.com/Revadike/epicgames-freebies-claimer/wiki/Installation-(Prerequisites)#deviceauthgenerator) and [config.json](https://github.com/Revadike/epicgames-freebies-claimer/wiki/Running-EpicGames-Freebies-Claimer#configjson-optional) to data folder
 
 # Checking current version
 - Open _package.json_ with Notepad and check "version:"
