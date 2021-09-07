@@ -33,8 +33,22 @@ For specific version, replace `latest` with the version tag that is supported in
 
 To save claim history, create `history.json` with content of `{}` or download [the file from master](https://raw.githubusercontent.com/Revadike/epicgames-freebies-claimer/master/history.json). Then you can use "using local `history.json`" command.
 
-## Windows
+## Change in V1.5.4
+In V1.5.4, `config.json` `history.json` and `device_auths.json` have been moved to data folder in order to isolate config files with code. So while upgrading from V1.5.3 and below to V1.5.4, you need to change your `docker run` command to mount config files to data folder.
 
+## Windows
+### V1.5.4 and above
+```cmd
+docker run --rm --pull always -it --volume "%cd%/device_auths.json:/app/data/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
+```
+
+Using your local `history.json`:
+```cmd
+docker run --rm --pull always -it --volume "%cd%/device_auths.json:/app/data/device_auths.json" --volume "%cd%/history.json:/app/data/history.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
+```
+
+
+### Before V1.5.4
 Run this command:
 ```cmd
 docker run --rm --pull always -it --volume "%cd%/device_auths.json:/app/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
@@ -46,7 +60,18 @@ docker run --rm --pull always -it --volume "%cd%/device_auths.json:/app/device_a
 ```
 
 ## Mac/Linux
+### V1.5.4 and above
+Run this command:
+```bash
+docker run --rm --pull always -it --volume "$(pwd)/device_auths.json:/app/data/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
+```
 
+Using your local `history.json`:
+```bash
+docker run --rm --pull always -it --volume "$(pwd)/device_auths.json:/app/data/device_auths.json" --volume "$(pwd)/history.json:/app/data/history.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
+```
+
+### Before V1.5.4
 Run this command:
 ```bash
 docker run --rm --pull always -it --volume "$(pwd)/device_auths.json:/app/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
@@ -60,6 +85,20 @@ docker run --rm --pull always -it --volume "$(pwd)/device_auths.json:/app/device
 ## docker-compose
 
 Make a `docker-compose.yml` file as follows in the directory that contains `device_auths.json`:
+### V1.5.4 and above
+```
+version: "3.2"
+  services:
+    epic_free:
+      image: ghcr.io/jackblk/epicgames-freebies-claimer:latest
+      container_name: 'epic_free'
+      volumes:
+        - ./device_auths.json:/app/data/device_auths.json
+      stdin_open: true # docker run -i
+      tty: true        # docker run -t
+```
+
+### Before V1.5.4
 ```
 version: "3.2"
   services:
@@ -96,13 +135,13 @@ Test locally:
 ```bash
 # Without `history.json`
 docker run --rm -it \
-    --volume "$(pwd)/device_auths.json:/app/device_auths.json" \
+    --volume "$(pwd)/device_auths.json:/app/data/device_auths.json" \
     epicgames-freebies-claimer
 
 # With local `history.json`
 docker run --rm -it \
-    --volume "$(pwd)/device_auths.json:/app/device_auths.json" \
-    --volume "$(pwd)/history.json:/app/history.json" \
+    --volume "$(pwd)/device_auths.json:/app/data/device_auths.json" \
+    --volume "$(pwd)/history.json:/app/data/history.json" \
     epicgames-freebies-claimer
 
 # Debug via shell
@@ -128,8 +167,8 @@ docker buildx build --rm \
     --platform linux/amd64,linux/arm64,linux/ppc64le,linux/s390x,linux/arm/v7,linux/arm/v6 \
     --push \
     -t ghcr.io/jackblk/epicgames-freebies-claimer:latest \
-    -t ghcr.io/jackblk/epicgames-freebies-claimer:1.5.3 \
+    -t ghcr.io/jackblk/epicgames-freebies-claimer:1.5.4 \
     -t jackblk/epicgames-freebies-claimer:latest \
-    -t jackblk/epicgames-freebies-claimer:1.5.3 \
+    -t jackblk/epicgames-freebies-claimer:1.5.4 \
     .
 ```
