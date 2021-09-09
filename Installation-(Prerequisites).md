@@ -8,6 +8,8 @@
 ![DeviceAuthGenerator](https://i.imgur.com/UmRRvpZ.jpg)
 
 - Once your _device_auths.json_ file has been saved, you may close DeviceAuthGenerator.exe
+> If you are running V1.5.3 and before, the _device_auths.json_ file should be moved to the same folder where claimer.js in. 
+> If you are running V1.5.4 and after, the _device_auths.json_ file should be moved to the data folder.
 
 ### Git
 - Download and install [Git](https://git-scm.com/downloads), proceeding with default installation options in the Setup Wizard.
