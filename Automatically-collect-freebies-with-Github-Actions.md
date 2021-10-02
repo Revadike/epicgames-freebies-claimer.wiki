@@ -41,7 +41,7 @@ jobs:
           EG_AUTH_JSON: ${{ secrets.EG_AUTH_JSON }}
         run: |
           echo "$EG_AUTH_JSON" > $GITHUB_WORKSPACE/device_auths.json
-          docker run --rm --pull always --volume "$GITHUB_WORKSPACE/device_auths.json:/app/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
+          docker run --rm --pull always --volume "$GITHUB_WORKSPACE/device_auths.json:/app/data/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
 ```
 
 ## Add workspace authentication secret
