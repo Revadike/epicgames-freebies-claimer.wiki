@@ -44,10 +44,10 @@ jobs:
           docker run --rm --pull always --volume "$GITHUB_WORKSPACE/device_auths.json:/app/data/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
 ```
 
-## Add workspace authentication secret
+## Add workspace authentication JSON
 
-Get your authentication secret from `device_auths.json`. [Guide](https://github.com/Revadike/epicgames-freebies-claimer/wiki/User-Guide-%28Docker%29#export-your-epicgames-secrets)
+Get your authentication JSON from `device_auths.json`. [Guide](https://github.com/Revadike/epicgames-freebies-claimer/wiki/User-Guide-%28Docker%29#export-your-epicgames-secrets)
 
 [Add a secret to your repository](https://docs.github.com/en/actions/reference/encrypted-secrets#creating-encrypted-secrets-for-a-repository) with this name: `EG_AUTH_JSON`
 
-For the Value, enter the secret from `device_auths.json` file.
+For the Value, paste everything from `device_auths.json` file.
