@@ -167,8 +167,8 @@ docker buildx build --rm \
     --platform linux/amd64,linux/arm64,linux/ppc64le,linux/s390x,linux/arm/v7,linux/arm/v6 \
     --push \
     -t ghcr.io/jackblk/epicgames-freebies-claimer:latest \
-    -t ghcr.io/jackblk/epicgames-freebies-claimer:1.5.4 \
+    -t ghcr.io/jackblk/epicgames-freebies-claimer:1.5.5 \
     -t jackblk/epicgames-freebies-claimer:latest \
-    -t jackblk/epicgames-freebies-claimer:1.5.4 \
+    -t jackblk/epicgames-freebies-claimer:1.5.5 \
     .
 ```
