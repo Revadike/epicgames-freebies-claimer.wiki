@@ -49,6 +49,9 @@ docker run --rm --pull always -it --volume "%cd%/device_auths.json:/app/data/dev
 
 
 ### Before V1.5.4
+
+> **These commands are for CMD, if you use Powershell, replace `%cd%` with `$(pwd)`**
+
 Run this command:
 ```cmd
 docker run --rm --pull always -it --volume "%cd%/device_auths.json:/app/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
