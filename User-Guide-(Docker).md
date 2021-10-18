@@ -38,7 +38,7 @@ In V1.5.4, `config.json` `history.json` and `device_auths.json` have been moved 
 
 ## Windows
 
-> **These commands are for CMD, if you use Powershell, replace `%cd%` with `$(pwd)`**
+> **These commands are for CMD, if you use Powershell, replace `%cd%` with `${PWD}`**
 
 ### V1.5.4 and above
 ```cmd
@@ -53,7 +53,7 @@ docker run --rm --pull always -it --volume "%cd%/device_auths.json:/app/data/dev
 
 ### Before V1.5.4
 
-> **These commands are for CMD, if you use Powershell, replace `%cd%` with `$(pwd)`**
+> **These commands are for CMD, if you use Powershell, replace `%cd%` with `${PWD}`**
 
 Run this command:
 ```cmd
