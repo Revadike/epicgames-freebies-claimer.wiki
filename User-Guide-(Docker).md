@@ -37,6 +37,9 @@ To save claim history, create `history.json` with content of `{}` or download [t
 In V1.5.4, `config.json` `history.json` and `device_auths.json` have been moved to data folder in order to isolate config files with code. So while upgrading from V1.5.3 and below to V1.5.4, you need to change your `docker run` command to mount config files to data folder.
 
 ## Windows
+
+> **These commands are for CMD, if you use Powershell, replace `%cd%` with `$(pwd)`**
+
 ### V1.5.4 and above
 ```cmd
 docker run --rm --pull always -it --volume "%cd%/device_auths.json:/app/data/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
