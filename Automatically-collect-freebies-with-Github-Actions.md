@@ -36,12 +36,28 @@ jobs:
     name: Claim Freebie
     runs-on: ubuntu-latest
     steps:
+      - name: Setup data folder
+        env:
+          EG_AUTH_JSON: ${{ secrets.EG_AUTH_JSON }}
+        run: |
+          mkdir "$GITHUB_WORKSPACE/data"
+          echo "$EG_AUTH_JSON" > $GITHUB_WORKSPACE/data/device_auths.json
+          wget https://raw.githubusercontent.com/Revadike/epicgames-freebies-claimer/master/data/config.example.json \
+            -O "$GITHUB_WORKSPACE/data/config.example.json"
+
+      - name: Setup config file
+        env:
+          EG_CONFIG_JSON: ${{ secrets.EG_CONFIG_JSON }}
+        if: ${{ env.EG_CONFIG_JSON != null }}
+        run: echo "$EG_CONFIG_JSON" > $GITHUB_WORKSPACE/data/config.json
+
       - name: Claim
         env:
           EG_AUTH_JSON: ${{ secrets.EG_AUTH_JSON }}
         run: |
-          echo "$EG_AUTH_JSON" > $GITHUB_WORKSPACE/device_auths.json
-          docker run --rm --pull always --volume "$GITHUB_WORKSPACE/device_auths.json:/app/data/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
+          docker run --rm --pull always \
+            --volume "$GITHUB_WORKSPACE/data:/app/data" \
+            ghcr.io/jackblk/epicgames-freebies-claimer:latest
 ```
 
 ## Add workspace authentication JSON
@@ -50,4 +66,12 @@ Get your authentication JSON from `device_auths.json`. [Guide](https://github.co
 
 [Add a secret to your repository](https://docs.github.com/en/actions/reference/encrypted-secrets#creating-encrypted-secrets-for-a-repository) with this name: `EG_AUTH_JSON`
 
-For the Value, paste everything from `device_auths.json` file.
+For the **Value**, paste everything from `device_auths.json` file.
+
+## Notification with Apprise
+
+To use this feature, you need to configure `config.json` file. Check out [Notification with Apprise Guide](https://github.com/Revadike/epicgames-freebies-claimer/wiki/Notification-with-Apprise).
+
+[Add a secret to your repository](https://docs.github.com/en/actions/reference/encrypted-secrets#creating-encrypted-secrets-for-a-repository) with this name: `EG_CONFIG_JSON`
+
+For the **Value**, paste everything from `config.json` file.
