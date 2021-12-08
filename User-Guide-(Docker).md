@@ -7,14 +7,14 @@
 
 ## Example / Quickstart
 
-![Use EFC via Docker image](https://user-images.githubusercontent.com/12843654/123289672-dbf4b900-d53a-11eb-91b9-53cd3be04fb3.png)
+![Use EFC via Docker image](https://user-images.githubusercontent.com/12843654/144696574-68e406b3-2971-4a38-a4dd-2c6a17c6ebf5.png)
 
 # Prerequisites
 
 ## Export your EpicGames secrets
 
-* Download [DeviceAuthGenerator](https://github.com/xMistt/DeviceAuthGenerator/releases) for EpicGames. Currently only Windows binary is supported. For Mac/Linux user, follow the guide in README.
-* Follow the [User Guide](https://github.com/xMistt/DeviceAuthGenerator)
+* Download [DeviceAuthGenerator](https://github.com/jackblk/DeviceAuthGenerator/releases) for EpicGames. Currently only Windows binary is supported. For Mac/Linux user, follow the guide in README.
+* Follow the [User Guide](https://github.com/jackblk/DeviceAuthGenerator)
 * After exporting, you should have a file `device_auths.json`.
 
 # Install Docker
@@ -27,31 +27,58 @@ Docker version should be >= 20.10.7.
 
 # Run EFC via Docker
 
-Open CMD/Powerbash/Terminal and make sure it is currently in the folder that has `device_auths.json`.
+> For V1.5.3 and below, refer [Run with V1.5.3 and below chapter](#run-with-v153-and-below)
+
+* Create a folder `data`
+* Put `device_auths.json` & `config.json` into `data` folder.
+
+Content of `config.json` can be copied from [config.example.json](https://raw.githubusercontent.com/Revadike/epicgames-freebies-claimer/master/data/config.example.json). It should look like this:
+```bash
+.  # <-------- your terminal should be here
+└── data
+    ├── device_auths.json
+    └── config.json
+```
+
+Open CMD/Powerbash/Terminal and make sure it is currently in the folder that has `data` folder.
 
 For specific version, replace `latest` with the version tag that is supported in [EFC GithubPackage](https://github.com/users/jackblk/packages/container/package/epicgames-freebies-claimer)
 
-To save claim history, create `history.json` with content of `{}` or download [the file from master](https://raw.githubusercontent.com/Revadike/epicgames-freebies-claimer/master/history.json). Then you can use "using local `history.json`" command.
-
-## Change in V1.5.4
-In V1.5.4, `config.json` `history.json` and `device_auths.json` have been moved to data folder in order to isolate config files with code. So while upgrading from V1.5.3 and below to V1.5.4, you need to change your `docker run` command to mount config files to data folder.
 
 ## Windows
 
 > **These commands are for CMD, if you use Powershell, replace `%cd%` with `${PWD}`**
 
-### V1.5.4 and above
 ```cmd
-docker run --rm --pull always -it --volume "%cd%/device_auths.json:/app/data/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
+docker run --rm --pull always -it --volume "%cd%/data:/app/data" ghcr.io/jackblk/epicgames-freebies-claimer:latest
 ```
 
-Using your local `history.json`:
-```cmd
-docker run --rm --pull always -it --volume "%cd%/device_auths.json:/app/data/device_auths.json" --volume "%cd%/history.json:/app/data/history.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
+## Mac/Linux
+
+Run this command:
+```bash
+docker run --rm --pull always -it --volume "$(pwd)/data:/app/data" ghcr.io/jackblk/epicgames-freebies-claimer:latest
 ```
 
+# Notification with Apprise
 
-### Before V1.5.4
+EFC supports sending notification with [Apprise](https://github.com/caronc/apprise) to multiple platform: Discord, Telegram, emails...
+
+To use this feature, you need to configure `config.json` file in your `data` folder. Check out [Notification with Apprise Guide](https://github.com/Revadike/epicgames-freebies-claimer/wiki/Notification-with-Apprise).
+
+
+
+--------------
+
+# Run with V1.5.3 and below
+
+<details>
+
+## Change in V1.5.4
+In V1.5.4, `config.json` `history.json` and `device_auths.json` have been moved to data folder in order to isolate config files with code. So while upgrading from V1.5.3 and below to V1.5.4, you need to change your `docker run` command to mount config files to data folder.
+
+
+## Windows
 
 > **These commands are for CMD, if you use Powershell, replace `%cd%` with `${PWD}`**
 
@@ -66,18 +93,7 @@ docker run --rm --pull always -it --volume "%cd%/device_auths.json:/app/device_a
 ```
 
 ## Mac/Linux
-### V1.5.4 and above
-Run this command:
-```bash
-docker run --rm --pull always -it --volume "$(pwd)/device_auths.json:/app/data/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
-```
 
-Using your local `history.json`:
-```bash
-docker run --rm --pull always -it --volume "$(pwd)/device_auths.json:/app/data/device_auths.json" --volume "$(pwd)/history.json:/app/data/history.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
-```
-
-### Before V1.5.4
 Run this command:
 ```bash
 docker run --rm --pull always -it --volume "$(pwd)/device_auths.json:/app/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
@@ -91,21 +107,8 @@ docker run --rm --pull always -it --volume "$(pwd)/device_auths.json:/app/device
 ## docker-compose
 
 Make a `docker-compose.yml` file as follows in the directory that contains `device_auths.json`:
-### V1.5.4 and above
-```
-version: "3.2"
-  services:
-    epic_free:
-      image: ghcr.io/jackblk/epicgames-freebies-claimer:latest
-      container_name: 'epic_free'
-      volumes:
-        - ./device_auths.json:/app/data/device_auths.json
-      stdin_open: true # docker run -i
-      tty: true        # docker run -t
-```
 
-### Before V1.5.4
-```
+```yaml
 version: "3.2"
   services:
     epic_free:
@@ -119,6 +122,8 @@ version: "3.2"
 
 Run it with:
 `docker-compose run epic_free`
+
+</details>
 
 --------------
 
@@ -139,15 +144,8 @@ docker build --rm -t epicgames-freebies-claimer .
 Test locally:
 
 ```bash
-# Without `history.json`
 docker run --rm -it \
-    --volume "$(pwd)/device_auths.json:/app/data/device_auths.json" \
-    epicgames-freebies-claimer
-
-# With local `history.json`
-docker run --rm -it \
-    --volume "$(pwd)/device_auths.json:/app/data/device_auths.json" \
-    --volume "$(pwd)/history.json:/app/data/history.json" \
+    --volume "$(pwd)/data:/app/data" \
     epicgames-freebies-claimer
 
 # Debug via shell
@@ -173,8 +171,10 @@ docker buildx build --rm \
     --platform linux/amd64,linux/arm64,linux/ppc64le,linux/s390x,linux/arm/v7,linux/arm/v6 \
     --push \
     -t ghcr.io/jackblk/epicgames-freebies-claimer:latest \
-    -t ghcr.io/jackblk/epicgames-freebies-claimer:1.5.5 \
+    -t ghcr.io/jackblk/epicgames-freebies-claimer:1.5.6 \
     -t jackblk/epicgames-freebies-claimer:latest \
-    -t jackblk/epicgames-freebies-claimer:1.5.5 \
+    -t jackblk/epicgames-freebies-claimer:1.5.6 \
     .
 ```
+
+Currently I'm using [EFC Builder](https://github.com/jackblk/EFC-Docker-Image) to do the build and push.
