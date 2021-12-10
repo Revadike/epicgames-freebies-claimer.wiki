@@ -62,7 +62,17 @@ docker run --rm --pull always -it --volume "$(pwd)/data:/app/data" ghcr.io/jackb
 
 ## docker-compose
 
-Make a `docker-compose.yml` file as follows in the `data` directory that contains `device_auths.json` and `config.json`:
+Directory structure:
+
+```bash
+.  # <-------- your terminal should be here
+├── docker-compose.yml
+└── data
+    ├── device_auths.json
+    └── config.json
+```
+
+Content of `docker-compose.yml`:
 
 ```yaml
 version: "3.2"
