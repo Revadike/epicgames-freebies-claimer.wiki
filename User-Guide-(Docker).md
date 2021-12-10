@@ -99,6 +99,25 @@ Run this command:
 docker run --rm --pull always -it --volume "$(pwd)/device_auths.json:/app/device_auths.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
 ```
 
+## docker-compose
+
+Make a `docker-compose.yml` file as follows in the `data` directory that contains `device_auths.json` and `config.json`:
+
+```yaml
+version: "3.2"
+  services:
+    epic_free:
+      image: ghcr.io/jackblk/epicgames-freebies-claimer:latest
+      container_name: 'epic_free'
+      volumes:
+        - ./data:/app/data
+      stdin_open: true # docker run -i
+      tty: true        # docker run -t
+```
+
+Run it with:
+`docker-compose run epic_free`
+
 Using your local `history.json`:
 ```bash
 docker run --rm --pull always -it --volume "$(pwd)/device_auths.json:/app/device_auths.json" --volume "$(pwd)/history.json:/app/history.json" ghcr.io/jackblk/epicgames-freebies-claimer:latest
