@@ -11,7 +11,7 @@
 
 ### V1.5.5
  * Fixed testing [#137](https://github.com/Revadike/epicgames-freebies-claimer/issues/137)
- * Fixed getting slug (for addons) (#134 #135 #136)
+ * Fixed getting slug (for addons) ([#134](https://github.com/Revadike/epicgames-freebies-claimer/issues/134) [#135](https://github.com/Revadike/epicgames-freebies-claimer/issues/135) [#136](https://github.com/Revadike/epicgames-freebies-claimer/issues/136))
 
 ### V1.5.4
  * Create data directory to improve k8s convenience [#123](https://github.com/Revadike/epicgames-freebies-claimer/issues/123)
@@ -25,7 +25,7 @@
 
 ### V1.5.1
  * Added docker support [#105](https://github.com/Revadike/epicgames-freebies-claimer/issues/105)
- * Fixed getting wrong offer (#107 #108)
+ * Fixed getting wrong offer ([#107](https://github.com/Revadike/epicgames-freebies-claimer/issues/107) [#108](https://github.com/Revadike/epicgames-freebies-claimer/issues/))
  * No longer logs in to check for new freebies [#109](https://github.com/Revadike/epicgames-freebies-claimer/issues/109)
  * Keep track of claimed freebies history [#110](https://github.com/Revadike/epicgames-freebies-claimer/issues/110)
 
@@ -40,7 +40,7 @@
  * Removed the need for graphql query
 
 ### V1.4.0
- * Added two factor authentication (2fa) support while EpicGames changed policy (#17 #19 #21)
+ * Added two factor authentication (2fa) support while EpicGames changed policy ([#17](https://github.com/Revadike/epicgames-freebies-claimer/issues/17) [#19](https://github.com/Revadike/epicgames-freebies-claimer/issues/19) [#21](https://github.com/Revadike/epicgames-freebies-claimer/issues/21))
  * Added update checker [#20](https://github.com/Revadike/epicgames-freebies-claimer/issues/20)
 
 ### V1.3.0
