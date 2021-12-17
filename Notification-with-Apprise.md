@@ -4,6 +4,17 @@ After EFC finishes, it can send a notification to your favorite platform (Discor
 
 Powered by [Apprise](https://github.com/caronc/apprise)
 
+# Installation
+
+For Docker users, it is already built in so you don't need to install anything.
+
+For Node users:
+
+* Install [Python >= 3.8](https://www.python.org/downloads/)
+* Install Apprise: `pip3 install apprise`
+
+It is better to install this in a [virtual environment](https://docs.python.org/3/library/venv.html)
+
 # Configuration
 
 In `data` folder, copy `config.json.example` to `config.json` and edit it.
