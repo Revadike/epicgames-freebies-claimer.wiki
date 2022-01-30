@@ -1,7 +1,7 @@
 ##  Setup Prerequisites
 
 ### DeviceAuthGenerator
-- Download and run [DeviceAuthGenerator.exe](https://github.com/xMistt/DeviceAuthGenerator/releases), signing in and linking your Epic Games account when prompted. 
+- Download and run [DeviceAuthGenerator.exe](https://github.com/jackblk/DeviceAuthGenerator/releases), signing in and linking your Epic Games account when prompted. 
 - This will generate a file called _device_auths.json_ (generated in the same directory where you ran DeviceAuthsGenerator.exe).
 - **Do not share this file or the contents of it with anyone (see blurred sensitive information in screenshot below).** 
 
