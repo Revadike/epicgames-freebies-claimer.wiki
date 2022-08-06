@@ -10,7 +10,7 @@
 
 ### config.json (Optional)
 - Can be edited with a text editor such as Notepad. As of V1.5.0, options include;
->"appriseUrl": discord://webhook_id/webhook_token,
+>"appriseUrl": "discord://webhook_id/webhook_token",
 
 This is the Apprise-url to wich a message will be sent when claiming a game.   
 
