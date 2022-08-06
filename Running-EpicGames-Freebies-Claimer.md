@@ -10,13 +10,21 @@
 
 ### config.json (Optional)
 - Can be edited with a text editor such as Notepad. As of V1.5.0, options include;
+>"appriseUrl": discord://webhook_id/webhook_token,
+
+This is the Apprise-url to wich a message will be sent when claiming a game.   
+
 >"delay": 1440,
 
 This is the number (in minutes) which the script will check again for free games.
 
->"loop": true
+>"loop": true,
 
 If set to false, the script will only run once.
+
+>"notifyIfNoUnclaimedFreebies": true
+
+If set to true, a message will be sent when there are no unclaimed freebies.
 
 > Note: In V1.5.4, `config.json` has been moved to data folder.
 ***
